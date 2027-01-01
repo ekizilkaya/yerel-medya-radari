@@ -96,7 +96,8 @@ eder. Bu, konunun "ilgili ama farklı" alanlara kaymasını önler. Son söz her
 - **Dışlama** (`exclude`): kalıp metinden maskelenir ("fon müziği" → "fon" sayılmaz); haber başka bir
   terimle hâlâ eşleşebilir.
 - Son yumuşaması (destek → desteği), ünlü düşmesi (vakıf → vakfı) ve Türkçe karaktersiz yazım
-  (teşvik → tesvik) kendiliğinden kapsanır. Testler: `python tests/test_topics.py`.
+  (teşvik → tesvik) kendiliğinden kapsanır. Testler: `python tests/test_topics.py`
+  ve `python tests/test_sources.py`.
 
 ## GitHub'da yayınlama (bilgisayar kapalıyken günlük tarama)
 
@@ -156,13 +157,20 @@ Buluttaki arşivi yerel analizlere katmak için: Ayarlar → **Buluttaki arşivi
 
 1. **BİK** (Basın İlan Kurumu) aylık süreli yayınlar listesindeki internet haber siteleri — il il,
    resmî ve her ay güncellenen liste,
-2. `data/seed_sources.csv` — önceki sürümün il başına 3 sitelik çekirdek listesi,
+2. `data/seed_sources.csv` — elle denetlenmiş çekirdek liste (81 il, 299 site),
 3. `data/extra_sources.csv` — sizin eklediğiniz siteler (`il,alan_adi`).
 
 ```bash
 python scripts/update_sources.py            # BİK'i indir, yeni/başarısız adayları dene
 python scripts/update_sources.py --recheck  # tüm kaynakları yeniden doğrula
+python scripts/update_sources.py --no-bik --only a.com,b.com   # yalnızca bu siteleri doğrula
 ```
+
+- CSV'lerden silinen bir site, BİK listesinden de gelmiyorsa `sources.json`'dan düşer.
+- `data/kontrol_listesi.csv`: elle bakılması gereken siteler. Silinmezler, yalnızca işaretlenirler. Arayüzdeki
+  kaynak listesinde "kontrol" yazarak görebilirsiniz.
+- 403 gibi bir yanıt "site kapalı" demek değildir. Ana sayfası kapalı sitede yaygın RSS adresleri denenir,
+  RSS de reddedilirse site "erişilemedi" diye işaretlenir. Engel aşılmaya çalışılmaz.
 
 Ülke geneline yayın yapan siteler `ulusal` olarak işaretlenir ve taranmaz.
 

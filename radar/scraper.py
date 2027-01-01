@@ -72,14 +72,29 @@ def make_client(timeout: float = 20, max_connections: int = 60) -> httpx.AsyncCl
     )
 
 
-async def _get(client: httpx.AsyncClient, url: str) -> httpx.Response | None:
+# Site çalışıyor ama otomatik isteği geri çeviriyor. "Kapalı" sayılmaz, engel aşılmaya da çalışılmaz.
+DENIED = {401, 403, 429, 451}
+MAX_DENIED_FEEDS = 3        # engelleyen sitede art arda bu kadar ret alınca RSS denemesi bırakılır
+
+
+async def _request(client: httpx.AsyncClient, url: str) -> tuple[httpx.Response | None, str, bool]:
+    """Dönüş: (200 yanıtı ya da None, başarısızlık nedeni, site isteği reddetti mi)."""
     try:
         r = await client.get(url)
-        if r.status_code == 200 and r.content:
-            return r
-    except (httpx.HTTPError, ValueError, UnicodeError, OSError):
-        pass
-    return None
+    except httpx.TimeoutException:
+        return None, "zaman aşımı", False
+    except (httpx.HTTPError, ValueError, UnicodeError, OSError) as exc:
+        dns = "getaddrinfo" in str(exc) or "Name or service" in str(exc)
+        return None, "alan adı çözülemedi" if dns else "bağlantı kurulamadı", False
+    if r.status_code == 200 and r.content:
+        return r, "", False
+    if r.status_code in DENIED:
+        return None, f"erişim reddedildi ({r.status_code})", True
+    return None, f"HTTP {r.status_code}" if r.status_code != 200 else "boş yanıt", False
+
+
+async def _get(client: httpx.AsyncClient, url: str) -> httpx.Response | None:
+    return (await _request(client, url))[0]
 
 
 # ---------------------------------------------------------------------------
@@ -142,11 +157,38 @@ _BAD_LINK = re.compile(
     r"/gizlilik|/cerez|/uye|/login|/galeri/?$|/video/?$|javascript:|mailto:|whatsapp:|#)", re.I)
 
 
+# Bazı sitelere ziyaretçinin görmediği reklam/bahis bağlantıları yerleştiriliyor. Ekran dışına itilmiş öğeler
+# tümüyle atılır. "display:none" gibi stilleri ise birçok site sayfası yüklenene kadar gerçek haberlere de
+# uygular. Bu yüzden orada yalnızca bahis/kumar reklamı olan bağlantılar atılır.
+_OFFSCREEN = re.compile(
+    r"font-size\s*:\s*0(?![.\d])|(?<![\w-])(?:left|top|right|text-indent|margin-left|margin-top)\s*:\s*-\d{4,}", re.I)
+_INVISIBLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])", re.I)
+_AD_SPAM = re.compile(
+    r"deneme[\s-]?bonus|bonus[\s-]?veren|casino|bahis[\s-]?(?:site|giri[sş])|slot[\s-]?(?:site|oyun)|"
+    r"(?:güncel|yeni|guncel)[\s-]?giri[sş]|escort", re.I)
+
+
+def _drop_hidden(soup: BeautifulSoup) -> None:
+    for tag in soup.find_all(style=True):
+        if tag.decomposed or tag.name in ("html", "body"):
+            continue
+        if _OFFSCREEN.search(tag["style"]):
+            tag.decompose()
+    for tag in soup.find_all(lambda t: t.has_attr("hidden") or bool(_INVISIBLE.search(t.get("style") or ""))):
+        if tag.decomposed:
+            continue
+        links = tag.find_all("a", href=True) + ([tag] if tag.name == "a" else [])
+        for a in links:
+            if not a.decomposed and _AD_SPAM.search(a.get_text(" ") + " " + (a.get("href") or "")):
+                a.decompose()
+
+
 def extract_headlines(html: bytes, base_url: str, max_items: int = 40) -> list[dict]:
-    """RSS'i olmayan siteler için: aynı alan adına giden, haber başlığına benzeyen bağlantılar."""
+    """RSS'i olmayan siteler için: aynı alan adına giden, haber başlığına benzeyen görünür bağlantılar."""
     soup = BeautifulSoup(html, "lxml")
     for tag in soup(["script", "style", "nav", "footer", "form", "noscript"]):
         tag.decompose()
+    _drop_hidden(soup)
     host = bare_domain(base_url)
     seen_t: set[str] = set()
     seen_u: set[str] = set()
@@ -199,13 +241,20 @@ async def discover(client: httpx.AsyncClient, src: Source, max_items: int = 40) 
     """Kaynağın çalışan kök adresini ve beslemesini bulur; src alanlarını günceller.
     Dönen sayı: bulunan başlık adedi."""
     d = src.domain
-    home = None
+    home, reason, denied_base = None, "", ""
     for base in (f"https://{d}", f"https://www.{d}", f"http://{d}"):
-        home = await _get(client, base)
+        home, why, denied = await _request(client, base)
         if home is not None:
             break
+        reason = reason if denied_base else why
+        denied_base = denied_base or (base if denied else "")
+    src.reason = ""
     if home is None:
-        src.status, src.method, src.feed = "erisilemedi", "", ""
+        if denied_base:         # site ayakta ama ana sayfayı vermiyor: herkese açık RSS'i varsa onu kullan
+            n = await _discover_denied(client, src, denied_base, max_items)
+            if n:
+                return src, n
+        src.status, src.method, src.feed, src.reason = "erisilemedi", "", "", reason
         return src, 0
 
     final = urlsplit(str(home.url))
@@ -237,12 +286,32 @@ async def discover(client: httpx.AsyncClient, src: Source, max_items: int = 40) 
     return src, 0
 
 
+async def _discover_denied(client: httpx.AsyncClient, src: Source, base: str, max_items: int) -> int:
+    """Ana sayfası 403 vb. dönen sitede yalnızca yaygın RSS adreslerini dener, RSS de reddedilirse bırakır."""
+    known = [src.feed] if src.feed else []
+    denied_in_row = 0
+    for url in known + [base + p for p in FEED_PATHS if base + p not in known]:
+        r, _, denied = await _request(client, url)
+        if r is None:
+            denied_in_row = denied_in_row + 1 if denied else 0
+            if denied_in_row >= MAX_DENIED_FEEDS:
+                break
+            continue
+        denied_in_row = 0
+        n = len(parse_feed(r.content, base, max_items))
+        if n >= 3:
+            src.base, src.feed, src.method, src.status = base, url, "rss", "ok"
+            return n
+    return 0
+
+
 # ---------------------------------------------------------------------------
 # Günlük okuma
 # ---------------------------------------------------------------------------
 
 async def fetch_source(client: httpx.AsyncClient, src: Source, max_items: int = 40) -> tuple[list[Article], str]:
-    """Bir kaynağın güncel başlıklarını getirir. Dönüş: (makaleler, durum[ok|bos|hata])."""
+    """Bir kaynağın güncel başlıklarını getirir. Dönüş: (makaleler, durum[ok|bos|erisilemedi|hata]).
+    "erisilemedi": site ayakta ama otomatik isteği reddetti (403 vb.), "hata": bağlantı ya da sunucu sorunu."""
     base = src.base or f"https://{src.domain}"
     if src.method == "rss" and src.feed:
         r = await _get(client, src.feed)
@@ -251,9 +320,9 @@ async def fetch_source(client: httpx.AsyncClient, src: Source, max_items: int = 
             if items:
                 return _to_articles(items, src), "ok"
     # RSS yok ya da bozulmuş → ana sayfadan başlıklar
-    r = await _get(client, base)
+    r, _, denied = await _request(client, base)
     if r is None:
-        return [], "hata"
+        return [], "erisilemedi" if denied else "hata"
     items = extract_headlines(r.content, base, max_items)
     return (_to_articles(items, src), "ok") if items else ([], "bos")
 

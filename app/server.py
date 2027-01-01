@@ -448,7 +448,8 @@ def api_digest_latest():
 def api_sources():
     sources = load_sources(scope=None)
     return {"sources": [{"domain": s.domain, "city": s.city, "method": s.method, "status": s.status,
-                         "scope": s.scope, "origin": s.origin, "bik": s.bik} for s in sources]}
+                         "scope": s.scope, "origin": s.origin, "bik": s.bik, "reason": s.reason,
+                         "review": s.review} for s in sources]}
 
 
 def _git(*args: str) -> tuple[int, str]:

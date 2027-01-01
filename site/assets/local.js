@@ -307,17 +307,17 @@ function coverageExtras() {
   const showBtn = el('button', { class: 'btn', type: 'button', text: 'Kaynak listesini göster' });
   showBtn.onclick = async () => {
     const { sources } = await getJSON('api/sources');
-    const q = el('input', { type: 'search', class: 'grow', placeholder: 'İl ya da alan adı ara…', 'aria-label': 'Kaynak ara' });
+    const q = el('input', { type: 'search', class: 'grow', placeholder: 'İl ya da alan adı ara… (“kontrol”: şüpheli siteler)', 'aria-label': 'Kaynak ara' });
     const tbody = el('tbody');
     const fill = () => {
       const needle = q.value.toLowerCase();
-      tbody.replaceChildren(...sources.filter((s) => !needle || s.domain.includes(needle) || s.city.toLowerCase().includes(needle)).slice(0, 400).map((s) => el('tr', {},
+      tbody.replaceChildren(...sources.filter((s) => !needle || (needle === 'kontrol' && s.review) || s.domain.includes(needle) || s.city.toLowerCase().includes(needle)).slice(0, 400).map((s) => el('tr', {},
         el('td', { text: s.city }), el('td', {}, el('a', { href: `https://${s.domain}`, target: '_blank', rel: 'noopener noreferrer', text: s.domain })),
-        el('td', { text: s.scope === 'ulusal' ? 'ulusal (taranmaz)' : s.method === 'rss' ? 'RSS' : s.method === 'html' ? 'ana sayfa' : s.status || '—' }), el('td', { text: (s.origin || []).join(', ') }), el('td', { text: s.bik || '' }))));
+        el('td', { text: s.scope === 'ulusal' ? 'ulusal (taranmaz)' : s.method === 'rss' ? 'RSS' : s.method === 'html' ? 'ana sayfa' : s.status === 'erisilemedi' ? `erişilemedi${s.reason ? `: ${s.reason}` : ''}` : s.status || '—' }), el('td', { text: (s.origin || []).join(', ') }), el('td', { text: s.bik || '' }), el('td', { text: s.review || '' }))));
     };
     q.addEventListener('input', fill); fill();
     tableHost.replaceChildren(el('div', { class: 'toolbar', style: 'margin-top:12px' }, q, el('span', { class: 'small muted', text: `${sources.length} kayıt` })),
-      el('div', { class: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'İl' }), el('th', { text: 'Site' }), el('th', { text: 'Okuma yöntemi' }), el('th', { text: 'Liste' }), el('th', { text: 'BİK' }))), tbody)));
+      el('div', { class: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'İl' }), el('th', { text: 'Site' }), el('th', { text: 'Okuma yöntemi' }), el('th', { text: 'Liste' }), el('th', { text: 'BİK' }), el('th', { text: 'Elle kontrol' }))), tbody)));
   };
   return el('div', { class: 'card', style: 'margin-top:14px' },
     el('h2', { text: 'Yerel tarama' }), el('div', { class: 'sub', text: 'Tüm kaynakları şimdi tarar ve bu bilgisayardaki arşive ekler (yaklaşık 1 dakika). Kaynak listesini güncellemek için: python scripts/update_sources.py' }),

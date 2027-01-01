@@ -1,14 +1,15 @@
 {
- "updated": "2026-11-15",
+ "updated": "2027-01-01",
  "note": "scripts/update_sources.py tarafından üretilir. Elle kaynak eklemek için data/extra_sources.csv kullanın.",
- "count": 1459,
+ "count": 1454,
  "sources": [
   {
    "domain": "5ocakgazetesi.com",
    "city": "Adana",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.5ocakgazetesi.com",
@@ -91,17 +92,6 @@
    "active": true
   },
   {
-   "domain": "cukurovaexpres.com",
-   "city": "Adana",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "cukurovaflash.com",
    "city": "Adana",
    "scope": "yerel",
@@ -178,7 +168,8 @@
    "city": "Adana",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.ilkhaber-gazetesi.com",
@@ -451,7 +442,8 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "erişim reddedildi (403)",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -617,23 +609,12 @@
    "active": true
   },
   {
-   "domain": "afyonpostasi.com",
-   "city": "Afyonkarahisar",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://afyonpostasi.com",
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "afyonpostasi.com.tr",
    "city": "Afyonkarahisar",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.afyonpostasi.com.tr",
@@ -693,7 +674,8 @@
    "city": "Afyonkarahisar",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.kocatepegazetesi.com",
@@ -911,20 +893,6 @@
    "active": true
   },
   {
-   "domain": "anadolugazete.com.tr",
-   "city": "Ankara",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://www.yeniankara.com.tr",
-   "feed": "https://www.yeniankara.com.tr/rss",
-   "method": "rss",
-   "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "ankahaber.net",
    "city": "Ankara",
    "scope": "yerel",
@@ -939,25 +907,12 @@
    "active": true
   },
   {
-   "domain": "ankaramasasi.com",
-   "city": "Ankara",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://www.ankaramasasi.com.tr",
-   "feed": "https://www.ankaramasasi.com.tr/rss.xml",
-   "method": "rss",
-   "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "ankaramasasi.com.tr",
    "city": "Ankara",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 2",
    "base": "https://www.ankaramasasi.com.tr",
@@ -1002,7 +957,8 @@
    "city": "Ankara",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 2",
    "base": "https://baskentgazete.com.tr",
@@ -1418,7 +1374,8 @@
    "city": "Ankara",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 2",
    "base": "https://sonsoz.com.tr",
@@ -1521,7 +1478,8 @@
    "city": "Ankara",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 2",
    "base": "https://www.yeniankara.com.tr",
@@ -1607,23 +1565,12 @@
    "active": true
   },
   {
-   "domain": "akdenizmanset.com",
-   "city": "Antalya",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://akdenizmanset.com",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "akdenizmanset.com.tr",
    "city": "Antalya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.akdenizmanset.com.tr",
@@ -1683,7 +1630,8 @@
    "city": "Antalya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.antalyaekspres.com.tr",
@@ -1759,7 +1707,8 @@
    "city": "Antalya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.antalyakorfez.com",
@@ -1957,6 +1906,22 @@
    "active": true
   },
   {
+   "domain": "mygazete.com",
+   "city": "Antalya",
+   "scope": "yerel",
+   "origin": [
+    "seed",
+    "bik-reklam"
+   ],
+   "bik": "Aktüalite",
+   "base": "https://www.mygazete.com",
+   "feed": "https://www.mygazete.com/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2026-11-15",
+   "active": true
+  },
+  {
    "domain": "torosgazetesi.com",
    "city": "Antalya",
    "scope": "yerel",
@@ -2008,7 +1973,9 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "zaman aşımı",
+   "checked": "2027-01-01",
+   "review": "Sunucu yanıt vermedi",
    "active": true
   },
   {
@@ -2041,14 +2008,17 @@
    "active": true
   },
   {
-   "domain": "politikardahan.com",
+   "domain": "kuzeyanadolugazetesi.com",
    "city": "Ardahan",
    "scope": "yerel",
    "origin": [
     "seed"
    ],
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "base": "https://kuzeyanadolugazetesi.com",
+   "feed": "https://kuzeyanadolugazetesi.com/feed/",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -2073,7 +2043,9 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "alan adı çözülemedi",
+   "checked": "2027-01-01",
+   "review": "Alan adı sunucusu hata veriyor (geçici olabilir)",
    "active": true
   },
   {
@@ -2090,6 +2062,18 @@
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
+   "active": true
+  },
+  {
+   "domain": "serhadartvin.com",
+   "city": "Artvin",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://serhadartvin.com",
+   "status": "bos",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -2649,7 +2633,8 @@
    "city": "Aydın",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://sesgazetesi.com.tr",
@@ -2742,6 +2727,20 @@
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
+   "active": true
+  },
+  {
+   "domain": "ajans04.net",
+   "city": "Ağrı",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.ajans04.net",
+   "feed": "https://www.ajans04.net/rss.php",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -2940,7 +2939,8 @@
    "city": "Balıkesir",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Siyasi",
    "base": "https://www.balikesirim.net",
@@ -3000,7 +3000,8 @@
    "city": "Balıkesir",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Siyasi",
    "base": "https://balikesirposta.com.tr",
@@ -3052,18 +3053,6 @@
    "feed": "https://balikesiryenigun.com.tr/feed/",
    "method": "rss",
    "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "balikkesirim.net",
-   "city": "Balıkesir",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://balikkesirim.net",
-   "status": "bos",
    "checked": "2026-11-15",
    "active": true
   },
@@ -3794,6 +3783,20 @@
    "active": true
   },
   {
+   "domain": "batmangazetesi.com.tr",
+   "city": "Batman",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.batmangazetesi.com.tr",
+   "feed": "https://www.batmangazetesi.com.tr/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "batmanpusula.com",
    "city": "Batman",
    "scope": "yerel",
@@ -4049,11 +4052,15 @@
    "city": "Bitlis",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "base": "https://bitlisdogruhaber.com",
+   "feed": "https://bitlisdogruhaber.com/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -4131,7 +4138,8 @@
    "city": "Bolu",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.boluolay.com",
@@ -4220,7 +4228,8 @@
    "city": "Burdur",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.burdurgazetesi.com",
@@ -4251,7 +4260,8 @@
    "city": "Burdur",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.cagdasburdur.com",
@@ -4273,18 +4283,6 @@
    "feed": "https://www.nnchaber.com/rss/",
    "method": "rss",
    "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "ozgurdogan.net",
-   "city": "Burdur",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://ozgurdogan.net",
-   "status": "bos",
    "checked": "2026-11-15",
    "active": true
   },
@@ -4702,7 +4700,8 @@
    "city": "Bursa",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.bursahaber.com",
@@ -5060,18 +5059,6 @@
    "feed": "https://www.bursayizbiz.com/feed/",
    "method": "rss",
    "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "busahaber.com",
-   "city": "Bursa",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://busahaber.com",
-   "status": "bos",
    "checked": "2026-11-15",
    "active": true
   },
@@ -5788,7 +5775,8 @@
    "city": "Bursa",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.olay.com.tr",
@@ -6051,6 +6039,20 @@
    "active": true
   },
   {
+   "domain": "yenidonem.com.tr",
+   "city": "Bursa",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.yenidonem.com.tr",
+   "feed": "https://www.yenidonem.com.tr/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "yenimarmaragazetesi.com",
    "city": "Bursa",
    "scope": "yerel",
@@ -6205,7 +6207,8 @@
    "city": "Denizli",
    "scope": "yerel",
    "origin": [
-    "bik-bekleme"
+    "bik-bekleme",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.denizlihaber.com",
@@ -6613,6 +6616,20 @@
    "active": true
   },
   {
+   "domain": "diyarbakirsoz.com",
+   "city": "Diyarbakır",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://diyarbakirsoz.com",
+   "feed": "https://diyarbakirsoz.com/rss/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "diyarbakiryenigun.com",
    "city": "Diyarbakır",
    "scope": "yerel",
@@ -6658,7 +6675,8 @@
    "city": "Diyarbakır",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.guneydoguekspres.com",
@@ -6866,7 +6884,8 @@
    "city": "Düzce",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.duzcepostasi.com",
@@ -6986,6 +7005,7 @@
    "method": "html",
    "status": "ok",
    "checked": "2026-11-15",
+   "review": "Güncel görünmüyor (son tarih Nisan 2025)",
    "active": true
   },
   {
@@ -7018,6 +7038,20 @@
    "active": true
   },
   {
+   "domain": "hudutgazetesi.com",
+   "city": "Edirne",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://hudutgazetesi.com",
+   "feed": "https://hudutgazetesi.com/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "elazigfirat.com",
    "city": "Elazığ",
    "scope": "yerel",
@@ -7038,7 +7072,8 @@
    "city": "Elazığ",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.elazighakimiyethaber.com",
@@ -7067,7 +7102,8 @@
    "city": "Elazığ",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.gunisigigazetesi.net",
@@ -7247,23 +7283,12 @@
    "active": true
   },
   {
-   "domain": "erzurumpusula.net",
-   "city": "Erzurum",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://erzurumpusula.net",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "gazetepusula.net",
    "city": "Erzurum",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://gazetepusula.net",
@@ -7602,7 +7627,8 @@
    "city": "Eskişehir",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.istikbalgazetesi.com",
@@ -7722,7 +7748,8 @@
    "city": "Eskişehir",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.sakaryagazetesi.com.tr",
@@ -7897,6 +7924,20 @@
    "active": true
   },
   {
+   "domain": "gaziantep27.net",
+   "city": "Gaziantep",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.gaziantep27.net",
+   "feed": "https://www.gaziantep27.net/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "gaziantepdogus.com",
    "city": "Gaziantep",
    "scope": "yerel",
@@ -7919,7 +7960,9 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "alan adı çözülemedi",
+   "checked": "2027-01-01",
+   "review": "Alan adı sunucusu hata veriyor (geçici olabilir)",
    "active": true
   },
   {
@@ -8326,23 +8369,12 @@
    "active": true
   },
   {
-   "domain": "haberanlik.com",
-   "city": "Giresun",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://haberanlik.com",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "yenigiresun.net",
    "city": "Giresun",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.yenigiresun.net",
@@ -8551,7 +8583,8 @@
    "city": "Hatay",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://antakyagazetesi.com",
@@ -8608,9 +8641,8 @@
   {
    "domain": "herkesduysun.com",
    "city": "Hatay",
-   "scope": "yerel",
+   "scope": "ulusal",
    "origin": [
-    "seed",
     "bik-reklam"
    ],
    "bik": "Aktüalite",
@@ -8683,6 +8715,20 @@
    "active": true
   },
   {
+   "domain": "gazete32.com.tr",
+   "city": "Isparta",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.gazete32.com.tr",
+   "feed": "https://www.gazete32.com.tr/feed/",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "haber32.com.tr",
    "city": "Isparta",
    "scope": "yerel",
@@ -8740,18 +8786,6 @@
    "active": true
   },
   {
-   "domain": "dogusgazetesi.com",
-   "city": "Iğdır",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://dogusgazetesi.com",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "guvengazetesi.com.tr",
    "city": "Iğdır",
    "scope": "yerel",
@@ -8767,23 +8801,12 @@
    "active": true
   },
   {
-   "domain": "igdirhaber.com",
-   "city": "Iğdır",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://igdirhaber.com",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "igdirhaber.net",
    "city": "Iğdır",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.igdirhaber.net",
@@ -9490,7 +9513,8 @@
    "city": "Kahramanmaraş",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.marasbugun.com.tr",
@@ -9516,22 +9540,12 @@
    "active": true
   },
   {
-   "domain": "marasgundem.com",
-   "city": "Kahramanmaraş",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "marasgundem.com.tr",
    "city": "Kahramanmaraş",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Siyasi",
    "base": "https://www.marasgundem.com.tr",
@@ -10076,7 +10090,8 @@
    "city": "Karabük",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://bolgeninsesigazetesi.com",
@@ -10190,6 +10205,20 @@
    "active": true
   },
   {
+   "domain": "karamandauyanis.com",
+   "city": "Karaman",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://karamandauyanis.com",
+   "feed": "https://karamandauyanis.com/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "karamangundem.com",
    "city": "Karaman",
    "scope": "yerel",
@@ -10235,6 +10264,20 @@
    "active": true
   },
   {
+   "domain": "gazetekars.com",
+   "city": "Kars",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.gazetekars.com",
+   "feed": "https://www.gazetekars.com/rss/",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "habersarikamis.com",
    "city": "Kars",
    "scope": "yerel",
@@ -10250,15 +10293,16 @@
    "active": true
   },
   {
-   "domain": "karaguncel.com",
+   "domain": "karsguncel.com",
    "city": "Kars",
    "scope": "yerel",
    "origin": [
     "seed"
    ],
-   "base": "http://karaguncel.com",
-   "status": "bos",
-   "checked": "2026-11-15",
+   "base": "https://www.karsguncel.com",
+   "method": "html",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -10322,7 +10366,8 @@
    "city": "Kastamonu",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.aciksoz.com.tr",
@@ -10340,7 +10385,9 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "zaman aşımı",
+   "checked": "2027-01-01",
+   "review": "Sunucu yanıt vermedi",
    "active": true
   },
   {
@@ -10530,7 +10577,8 @@
    "city": "Kayseri",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Siyasi",
    "base": "https://www.kayserigundem.com.tr",
@@ -10575,7 +10623,8 @@
    "city": "Kayseri",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Aktüalite",
    "base": "https://www.kayserihaber.com.tr",
@@ -10741,7 +10790,9 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "erişim reddedildi (403)",
+   "checked": "2027-01-01",
+   "review": "Erişimi reddetti ve aramada da izi yok",
    "active": true
   },
   {
@@ -10749,7 +10800,8 @@
    "city": "Kilis",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.kiliskenthaber.com",
@@ -10783,22 +10835,6 @@
    ],
    "base": "https://www.kilispostasi.com",
    "feed": "https://www.kilispostasi.com/rss.xml",
-   "method": "rss",
-   "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "medyagazete.com",
-   "city": "Kilis",
-   "scope": "yerel",
-   "origin": [
-    "seed",
-    "bik-ilan"
-   ],
-   "bik": "Kategori 5",
-   "base": "https://www.medyagazete.com",
-   "feed": "https://www.medyagazete.com/rss.xml",
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
@@ -10893,7 +10929,8 @@
    "city": "Kocaeli",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.cagdaskocaeli.com.tr",
@@ -12610,7 +12647,8 @@
    "city": "Konya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.yenikonya.com.tr",
@@ -12753,17 +12791,7 @@
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "gulsehir.com",
-   "city": "Kırklareli",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "review": "Haberleri Edirne'den görünüyordu. 31 Aralık 2026 taramasında 40 yeni başlık geldi ve hem Edirne hem Kırklareli haberleri var. İline elle karar verilmeli",
    "active": true
   },
   {
@@ -12816,7 +12844,8 @@
    "city": "Kırklareli",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.yesilyurtgazete.com",
@@ -12861,7 +12890,8 @@
    "city": "Kırıkkale",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.ilgazetesi.com.tr",
@@ -13215,7 +13245,8 @@
    "city": "Malatya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://malatyasonsoz.com.tr",
@@ -13348,7 +13379,8 @@
    "city": "Malatya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.yenimalatya.com.tr",
@@ -13407,11 +13439,13 @@
    "city": "Manisa",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "erişim reddedildi (403)",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -13621,6 +13655,18 @@
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
+   "active": true
+  },
+  {
+   "domain": "cukurovaexpres.com",
+   "city": "Mersin",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "status": "erisilemedi",
+   "reason": "erişim reddedildi (403)",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -14231,7 +14277,8 @@
    "city": "Muğla",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.muglagazetesi.com.tr",
@@ -14262,7 +14309,8 @@
    "city": "Muş",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.alparslandiyari.com",
@@ -14299,6 +14347,7 @@
    "method": "html",
    "status": "ok",
    "checked": "2026-11-15",
+   "review": "Güncel görünmüyor (son tarih Mayıs 2026)",
    "active": true
   },
   {
@@ -14341,6 +14390,18 @@
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
+   "active": true
+  },
+  {
+   "domain": "gulsehir.com",
+   "city": "Nevşehir",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "status": "erisilemedi",
+   "reason": "erişim reddedildi (403)",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -14437,15 +14498,17 @@
    "active": true
   },
   {
-   "domain": "nigdeborhaber.com",
+   "domain": "nigdehaber.com.tr",
    "city": "Niğde",
    "scope": "yerel",
    "origin": [
     "seed"
    ],
-   "base": "http://nigdeborhaber.com",
-   "status": "bos",
-   "checked": "2026-11-15",
+   "base": "https://www.nigdehaber.com.tr",
+   "feed": "https://www.nigdehaber.com.tr/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -14505,6 +14568,20 @@
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
+   "active": true
+  },
+  {
+   "domain": "orduhursesgazetesi.com",
+   "city": "Ordu",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://orduhursesgazetesi.com",
+   "feed": "https://orduhursesgazetesi.com/rss.xml",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -14570,6 +14647,20 @@
    "active": true
   },
   {
+   "domain": "basakgazetesi.com",
+   "city": "Osmaniye",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://basakgazetesi.com",
+   "feed": "https://basakgazetesi.com/rss.xml",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "haberosmaniye.com",
    "city": "Osmaniye",
    "scope": "yerel",
@@ -14580,7 +14671,8 @@
    "feed": "https://haberosmaniye.com/rss/genel-0",
    "method": "rss",
    "status": "ok",
-   "checked": "2026-11-15",
+   "checked": "2027-01-01",
+   "review": "Notlarda son tarih Mart 2026 görünüyordu ama arşivde 30 Aralık 2026 tarihli haberleri var. İşaret kaldırılabilir",
    "active": true
   },
   {
@@ -14599,14 +14691,18 @@
    "active": true
   },
   {
-   "domain": "osmaniyedenhaber.com",
+   "domain": "medyagazete.com",
    "city": "Osmaniye",
    "scope": "yerel",
    "origin": [
-    "seed"
+    "seed",
+    "bik-ilan"
    ],
-   "base": "http://osmaniyedenhaber.com",
-   "status": "bos",
+   "bik": "Kategori 5",
+   "base": "https://www.medyagazete.com",
+   "feed": "https://www.medyagazete.com/rss.xml",
+   "method": "rss",
+   "status": "ok",
    "checked": "2026-11-15",
    "active": true
   },
@@ -14860,7 +14956,8 @@
    "city": "Sakarya",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.bizimsakarya.com.tr",
@@ -15029,8 +15126,11 @@
     "bik-ilan"
    ],
    "bik": "Kategori 3",
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "base": "https://medyabar.com",
+   "feed": "https://medyabar.com/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -15380,22 +15480,12 @@
    "active": true
   },
   {
-   "domain": "t54.com",
-   "city": "Sakarya",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "t54.com.tr",
    "city": "Sakarya",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Aktüalite",
    "base": "https://t54.com.tr",
@@ -15977,6 +16067,19 @@
    "active": true
   },
   {
+   "domain": "sehirgazetesi.com",
+   "city": "Sinop",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.sehirgazetesi.com",
+   "method": "html",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "sinopflashaber.com",
    "city": "Sinop",
    "scope": "yerel",
@@ -16009,7 +16112,8 @@
    "city": "Sivas",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.bizimsivas.com.tr",
@@ -16250,18 +16354,6 @@
    "active": true
   },
   {
-   "domain": "tekirdagodak.com",
-   "city": "Tekirdağ",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://tekirdagodak.com",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "tekirdagtv.com",
    "city": "Tekirdağ",
    "scope": "yerel",
@@ -16314,6 +16406,20 @@
    "method": "html",
    "status": "ok",
    "checked": "2026-11-15",
+   "active": true
+  },
+  {
+   "domain": "trakyagazetesi.com.tr",
+   "city": "Tekirdağ",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://trakyagazetesi.com.tr",
+   "feed": "https://trakyagazetesi.com.tr/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -16502,7 +16608,8 @@
    "city": "Trabzon",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Siyasi",
    "base": "https://karadenizgazete.com.tr",
@@ -16547,7 +16654,8 @@
    "city": "Trabzon",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 3",
    "base": "https://www.takagazete.com.tr",
@@ -16644,25 +16752,14 @@
    "city": "Tunceli",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.tunceliemek.com.tr",
    "feed": "https://www.tunceliemek.com.tr/rss",
    "method": "rss",
    "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "yenidersim.com",
-   "city": "Tunceli",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://www.yenidersim.com",
-   "status": "bos",
    "checked": "2026-11-15",
    "active": true
   },
@@ -16678,18 +16775,6 @@
    "feed": "https://www.egedeyenigun.com/rss",
    "method": "rss",
    "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "usakegemtv.com",
-   "city": "Uşak",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://usakegemtv.com",
-   "status": "bos",
    "checked": "2026-11-15",
    "active": true
   },
@@ -16739,7 +16824,8 @@
    "city": "Uşak",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.usakolay.com",
@@ -16930,7 +17016,9 @@
     "seed"
    ],
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "zaman aşımı",
+   "checked": "2027-01-01",
+   "review": "Sunucu yanıt vermedi",
    "active": true
   },
   {
@@ -17057,7 +17145,8 @@
    "city": "Van",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.wanhaber.com",
@@ -17172,25 +17261,12 @@
    "active": true
   },
   {
-   "domain": "ilerigazetesi.com",
-   "city": "Yozgat",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://www.ilerigazetesi.com.tr",
-   "feed": "https://www.ilerigazetesi.com.tr/rss",
-   "method": "rss",
-   "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "ilerigazetesi.com.tr",
    "city": "Yozgat",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.ilerigazetesi.com.tr",
@@ -17205,7 +17281,8 @@
    "city": "Yozgat",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://merhabayozgat.com",
@@ -17371,7 +17448,8 @@
    "city": "Zonguldak",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.yeniadimgazetesi.com",
@@ -17441,18 +17519,6 @@
    "active": true
   },
   {
-   "domain": "canakkaleininsesi.com",
-   "city": "Çanakkale",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "http://canakkaleininsesi.com",
-   "status": "bos",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "canakkalekalem.com",
    "city": "Çanakkale",
    "scope": "yerel",
@@ -17468,11 +17534,25 @@
    "active": true
   },
   {
+   "domain": "canakkaleninsesi.com",
+   "city": "Çanakkale",
+   "scope": "yerel",
+   "origin": [
+    "seed"
+   ],
+   "base": "https://www.canakkaleninsesi.com",
+   "method": "html",
+   "status": "ok",
+   "checked": "2027-01-01",
+   "active": true
+  },
+  {
    "domain": "canakkaleolay.com",
    "city": "Çanakkale",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.canakkaleolay.com",
@@ -17736,11 +17816,13 @@
    "city": "Çorum",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "reason": "erişim reddedildi (403)",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -18478,14 +18560,17 @@
    "active": true
   },
   {
-   "domain": "istanbulgazetesi.com",
+   "domain": "istanbulgazetesi.com.tr",
    "city": "İstanbul",
    "scope": "yerel",
    "origin": [
     "seed"
    ],
-   "status": "erisilemedi",
-   "checked": "2026-11-15",
+   "base": "https://www.istanbulgazetesi.com.tr",
+   "feed": "https://www.istanbulgazetesi.com.tr/rss",
+   "method": "rss",
+   "status": "ok",
+   "checked": "2027-01-01",
    "active": true
   },
   {
@@ -18692,22 +18777,6 @@
    "bik": "Siyasi",
    "base": "https://www.muhalif.com.tr",
    "feed": "https://www.muhalif.com.tr/rss/news",
-   "method": "rss",
-   "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
-   "domain": "mygazete.com",
-   "city": "İstanbul",
-   "scope": "yerel",
-   "origin": [
-    "seed",
-    "bik-reklam"
-   ],
-   "bik": "Aktüalite",
-   "base": "https://www.mygazete.com",
-   "feed": "https://www.mygazete.com/rss",
    "method": "rss",
    "status": "ok",
    "checked": "2026-11-15",
@@ -19365,7 +19434,8 @@
    "city": "İzmir",
    "scope": "yerel",
    "origin": [
-    "bik-reklam"
+    "bik-reklam",
+    "seed"
    ],
    "bik": "Aktüalite",
    "base": "https://www.egedesonsoz.com",
@@ -20134,7 +20204,8 @@
    "city": "İzmir",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 2",
    "base": "https://www.yeniasir.com.tr",
@@ -20298,7 +20369,8 @@
    "city": "Şanlıurfa",
    "scope": "yerel",
    "origin": [
-    "bik-ilan"
+    "bik-ilan",
+    "seed"
    ],
    "bik": "Kategori 4",
    "base": "https://www.gapgundemi.com",
@@ -21065,25 +21137,12 @@
    "active": true
   },
   {
-   "domain": "haksozhaber.net",
-   "city": "Şırnak",
-   "scope": "yerel",
-   "origin": [
-    "seed"
-   ],
-   "base": "https://www.haksozhaber.net",
-   "feed": "https://www.haksozhaber.net/service/rss.php",
-   "method": "rss",
-   "status": "ok",
-   "checked": "2026-11-15",
-   "active": true
-  },
-  {
    "domain": "sirnakajans.com",
    "city": "Şırnak",
    "scope": "yerel",
    "origin": [
-    "bik-bekleme"
+    "bik-bekleme",
+    "seed"
    ],
    "bik": "Kategori 5",
    "base": "https://www.sirnakajans.com",

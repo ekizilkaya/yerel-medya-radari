@@ -1,0 +1,15 @@
+# Elle kontrol edilecek kaynaklar. Her satır: alan_adi,il,sebep
+# Buradaki siteler silinmez ve taranmaya devam eder; sources.json'da "review" alanıyla işaretlenir.
+# Kontrol ettiğiniz satırı silin, sonra:  python scripts/update_sources.py --no-bik --only alan_adi
+artvindehaber.com,Artvin,Alan adı sunucusu hata veriyor (geçici olabilir)
+gaziantepgunes.com,Gaziantep,Alan adı sunucusu hata veriyor (geçici olabilir)
+ardahanhaber.com,Ardahan,Sunucu yanıt vermedi
+vanhaber.com,Van,Sunucu yanıt vermedi
+kastamonugazetesi.com.tr,Kastamonu,Sunucu yanıt vermedi
+gazetekilis.com,Kilis,Erişimi reddetti ve aramada da izi yok
+gazetetrakya.com,Kırklareli,Haberleri Edirne'den görünüyordu. 31 Aralık 2026 taramasında 40 yeni başlık geldi ve hem Edirne hem Kırklareli haberleri var. İline elle karar verilmeli
+edirnejethaber.com,Edirne,Güncel görünmüyor (son tarih Nisan 2025)
+mus.gen.tr,Muş,Güncel görünmüyor (son tarih Mayıs 2026)
+# Silinen sitelerin olası yeni adresleri (doğrulanmadı; listede değiller)
+igdirdogusgazetesi.com,Iğdır,Silinen dogusgazetesi.com'un olası yeni adresi
+usakegemtv.com.tr,Uşak,Silinen usakegemtv.com'un olası yeni adresi

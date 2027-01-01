@@ -19,6 +19,7 @@ from pathlib import Path
 import httpx
 
 from .paths import ARCHIVE_DIR, MATCHES_DIR, ROOT, STATS_DIR, read_json, write_json
+from .sources import apply_current_cities
 
 
 # ---------------------------------------------------------------------------
@@ -42,6 +43,7 @@ def read_day(d: date) -> list[dict]:
                     out.append(json.loads(line))
                 except json.JSONDecodeError:
                     continue
+    apply_current_cities(out)
     return out
 
 

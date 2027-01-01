@@ -6,6 +6,9 @@ Adaylar üç yerden gelir:
      internet haber siteleri, il il (https://ilanbis.bik.gov.tr/Uygulamalar/AylikListe)
   3. data/extra_sources.csv  — elle eklenenler (il,alan_adi)
 
+Bir site CSV'lerden silinirse ve BİK listesinden de gelmiyorsa sources.json'dan da düşer.
+data/kontrol_listesi.csv'deki siteler silinmez, yalnızca "elle kontrol" notuyla işaretlenir.
+
 Her aday için çalışan kök adres ve RSS/Atom beslemesi keşfedilir; RSS yoksa ana sayfadan
 başlık çıkarılabiliyorsa "html" yöntemiyle kaydedilir.
 
@@ -14,6 +17,7 @@ Kullanım:
   python scripts/update_sources.py --recheck      # tüm kaynakları yeniden doğrula
   python scripts/update_sources.py --no-bik       # BİK'e gitmeden yalnız CSV'ler
   python scripts/update_sources.py --bik-html dosya.html   # önceden indirilmiş BİK sayfası
+  python scripts/update_sources.py --no-bik --only a.com,b.com   # yalnızca bu siteleri doğrula
 """
 
 from __future__ import annotations
@@ -34,24 +38,10 @@ import httpx  # noqa: E402
 from radar.cities import CITY_NAMES, canon_city  # noqa: E402
 from radar.paths import DATA, today_tr  # noqa: E402
 from radar.scraper import HEADERS, discover_sources  # noqa: E402
-from radar.sources import Source, load_sources, save_sources  # noqa: E402
+from radar.sources import NATIONAL, Source, load_sources, save_sources  # noqa: E402
 from radar.textnorm import bare_domain  # noqa: E402
 
 BIK_URL = "https://ilanbis.bik.gov.tr/Uygulamalar/AylikListe"
-
-# Ülke geneline yayın yapan; "yerel medya" taramasına girmemesi gereken siteler
-NATIONAL = set("""
-hurriyet.com.tr milliyet.com.tr sabah.com.tr sozcu.com.tr cumhuriyet.com.tr haberturk.com ntv.com.tr
-cnnturk.com trthaber.com aa.com.tr iha.com.tr dha.com.tr ensonhaber.com yenisafak.com star.com.tr
-aksam.com.tr takvim.com.tr posta.com.tr karar.com birgun.net evrensel.net t24.com.tr diken.com.tr
-gazeteduvar.com.tr odatv.com haber7.com mynet.com internethaber.com haberler.com sondakika.com
-milligazete.com.tr yeniakit.com.tr turkiyegazetesi.com.tr dunya.com ekonomim.com bloomberght.com
-fanatik.com.tr fotomac.com.tr ahaber.com.tr tgrthaber.com halktv.com.tr tele1.com.tr nefes.com.tr
-korkusuz.com.tr turkgun.com dirilispostasi.com dogruhaber.com.tr yenicaggazetesi.com.tr aydinlik.com.tr
-ortadogugazetesi.com gazetevatan.com onedio.com medyascope.tv bianet.org artigercek.com kisadalga.net
-yenibirlik.com.tr gunes.com gazetepencere.com patronlardunyasi.com ekonomigazetesi.com benguturk.com
-haberglobal.com.tr ulusal.com.tr sokgazetesi.com.tr yeniasya.com.tr analizgazetesi.com.tr tv100.com
-""".split())
 
 _DOMAIN_RE = re.compile(r"^(?:https?://)?(?:www\.)?([a-z0-9][a-z0-9\-]*(?:\.[a-z0-9\-]+)+)/?$")
 _SKIP_CONTENT = {"Spor", "Sektör", "Ticari", "Ekonomi", "Kültür"}
@@ -120,6 +110,29 @@ def read_csv(path: Path, origin: str) -> list[dict]:
     return rows
 
 
+def read_review(path: Path) -> dict[str, str]:
+    """data/kontrol_listesi.csv → {alan_adı: sebep}"""
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        rows = list(csv.reader(l for l in f if l.strip() and not l.startswith("#")))
+    return {bare_domain(r[0]): ",".join(r[2:]).strip() for r in rows if len(r) >= 3}
+
+
+def drop_removed(existing: dict[str, Source], csv_domains: dict[str, set[str]]) -> list[str]:
+    """CSV'lerden silinmiş sitelerin CSV kökenini kaldırır, başka kökeni kalmayanı `existing`ten düşürür.
+    csv_domains: {"seed": {...}, "manuel": {...}}. Dönüş: düşürülen alan adları."""
+    removed = []
+    for dom, s in list(existing.items()):
+        kept = [o for o in s.origin if o not in csv_domains or dom in csv_domains[o]]
+        if s.origin and not kept:
+            del existing[dom]
+            removed.append(dom)
+        else:
+            s.origin = kept
+    return removed
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--recheck", action="store_true", help="tüm kaynakları yeniden doğrula")
@@ -127,10 +140,17 @@ def main() -> None:
     ap.add_argument("--bik-html", help="önceden indirilmiş BİK sayfası")
     ap.add_argument("--concurrency", type=int, default=30)
     ap.add_argument("--limit", type=int, default=0, help="en fazla N aday dene (sınama için)")
+    ap.add_argument("--only", default="", help="yalnızca bu alan adlarını doğrula (virgülle ayrılmış)")
     args = ap.parse_args()
 
     existing = {s.domain: s for s in load_sources(scope=None)}
-    candidates = read_csv(DATA / "seed_sources.csv", "seed") + read_csv(DATA / "extra_sources.csv", "manuel")
+    seed, manual = read_csv(DATA / "seed_sources.csv", "seed"), read_csv(DATA / "extra_sources.csv", "manuel")
+    if not seed:
+        sys.exit("data/seed_sources.csv okunamadı ya da boş. Kaynak listesi değiştirilmedi.")
+    removed = drop_removed(existing, {"seed": {c["domain"] for c in seed}, "manuel": {c["domain"] for c in manual}})
+    if removed:
+        print(f"CSV'den silindiği için düşürülen {len(removed)} site: {', '.join(removed)}")
+    candidates = seed + manual
     if not args.no_bik:
         try:
             page = Path(args.bik_html).read_text(encoding="utf-8", errors="ignore") if args.bik_html else fetch_bik()
@@ -154,7 +174,15 @@ def main() -> None:
     for s in existing.values():
         s.scope = "ulusal" if (s.domain in NATIONAL or "Genel" in s.bik) else "yerel"
 
-    todo = [s for s in existing.values() if s.scope == "yerel" and (args.recheck or s.status != "ok")]
+    review = read_review(DATA / "kontrol_listesi.csv")
+    for s in existing.values():
+        s.review = review.get(s.domain, "")
+
+    only = {bare_domain(d) for d in args.only.split(",") if d.strip()}
+    if only - existing.keys():
+        print("  ! Listede olmayan alan adları:", ", ".join(sorted(only - existing.keys())))
+    todo = [s for s in existing.values()
+            if s.scope == "yerel" and (s.domain in only if only else args.recheck or s.status != "ok")]
     if args.limit:
         todo = todo[: args.limit]
     print(f"Toplam aday: {len(existing)} | doğrulanacak: {len(todo)}")
@@ -181,6 +209,12 @@ def main() -> None:
     ordered = sorted(CITY_NAMES, key=lambda c: per_city.get(c, 0))
     print("  " + ", ".join(f"{c} {per_city.get(c, 0)}" for c in ordered[:12]) + " …")
     print("  " + ", ".join(f"{c} {per_city.get(c, 0)}" for c in ordered[-8:]))
+    denied = [s.domain for s in local if s.status == "erisilemedi" and "reddedildi" in s.reason]
+    if denied:
+        print(f"Erişimi reddeden {len(denied)} site (kapalı sayılmaz): {', '.join(denied)}")
+    marked = [f"{s.domain} ({s.review})" for s in local if s.review]
+    if marked:
+        print(f"Elle kontrol bekleyen {len(marked)} site:\n  " + "\n  ".join(marked))
     missing = [c for c in CITY_NAMES if per_city.get(c, 0) == 0]
     if missing:
         print("  ! Kaynağı olmayan iller:", ", ".join(missing))
