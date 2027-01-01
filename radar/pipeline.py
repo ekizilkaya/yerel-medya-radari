@@ -84,44 +84,58 @@ def update_topic_matches(topic: Topic, day: date, log=print) -> int:
     return added
 
 
-async def semantic_pass(topics: list[Topic], day: date, cfg: dict, log=print) -> None:
-    """Günün başlıklarını gömme modeliyle vektörler; her konu için kalıba takılmayan adayları kaydeder."""
+async def semantic_pass(topics: list[Topic], day: date, records: list[dict], cfg: dict, log=print) -> None:
+    """Bu çalıştırmada yeni görülen başlıkları gömme modeliyle vektörler; her konu için kalıba
+    takılmayan adayları günün aday listesine ekler. (Yalnızca yeniler: aynı başlık iki kez vektörlenmez.)"""
+    import time
+
     import numpy as np
 
     from . import semantic
     from .llm import client
+    from .llm.models import resolve_model
 
-    records = [r for r in archive.read_day(day) if not r.get("b")][-int(cfg.get("max_titles", 20000)):]
+    records = [r for r in records if not r.get("b")][-int(cfg.get("max_titles", 8000)):]
     topics = [t for t in topics if t.semantic]
     if len(records) < 50 or not topics:
+        log(f"Anlamsal tarama: yeni başlık az ({len(records)}); bu çalıştırmada atlandı.")
         return
-    log(f"Anlamsal tarama: {len(records)} başlık vektörleniyor…")
-    last = {"n": 0}
+    # Model ailesine özgü görev öneki yalnızca yapılandırmadaki (bulut) modelle kullanılır
+    model = resolve_model("embed")
+    prefix = cfg.get("prefix", "") if model and model["file"] == cfg.get("model_url", "").rsplit("/", 1)[-1] else ""
+
+    async def embed(texts: list[str], **kw):
+        return semantic.reduce(await client.embed([prefix + t for t in texts], **kw))
+
+    log(f"Anlamsal tarama: {len(records)} yeni başlık vektörleniyor ({model['file'] if model else 'harici model'})…")
+    started, last = time.time(), {"n": 0}
 
     def prog(done: int, total: int) -> None:
         if done - last["n"] >= 2000 or done == total:
             last["n"] = done
-            log(f"  {done}/{total}")
+            log(f"  {done}/{total} · {done / max(time.time() - started, 1e-6):.0f} başlık/sn")
 
-    title_vecs = semantic.reduce(await client.embed([r["t"] for r in records], on_progress=prog))
+    title_vecs = await embed([r["t"] for r in records], on_progress=prog)
     key = day.isoformat()
     for topic in topics:
         existing = archive.load_matches(topic.slug, "re")
         regex_ids = {m["i"] for m in existing}
         # Bilinen eşleşmeler: yalnızca başlığında terim geçenler (özetten eşleşenler konuya daha uzak olabilir)
         recent_pos = [m["t"] for m in existing if m.get("w", "t") == "t"][-200:]
-        probe = semantic.reduce(await client.embed(semantic.probe_texts(topic)))
-        pos_vecs = semantic.reduce(await client.embed(recent_pos)) if len(recent_pos) >= 20 else None
+        probe = await embed(semantic.probe_texts(topic))
+        pos_vecs = await embed(recent_pos) if len(recent_pos) >= 20 else None
         matched = np.array([r["i"] in regex_ids for r in records])
         scores = semantic.score_titles(title_vecs, probe, pos_vecs, matched)
         idx = semantic.pick_candidates(scores, matched, z=cfg["z"], max_n=cfg["max_per_day"])
-        items = []
-        for i in idx:
-            r = records[i]
-            items.append({"d": key, "i": r["i"], "t": r["t"], "u": r.get("u", ""), "s": r.get("s", ""),
-                          "c": r.get("c", ""), "k": [], "m": "sem", "sc": round(float(scores[i]), 1)})
-        archive.replace_matches(topic.slug, {key}, items, kind="sem")
-        log(f"  {topic.slug}: {len(items)} anlamsal aday (eşik {cfg['z']}σ)")
+        found = [{"d": key, "i": records[i]["i"], "t": records[i]["t"], "u": records[i].get("u", ""),
+                  "s": records[i].get("s", ""), "c": records[i].get("c", ""), "k": [], "m": "sem",
+                  "sc": round(float(scores[i]), 1)} for i in idx]
+        # Günün önceki çalıştırmalarındaki adaylarla birleştir; artık kalıpla eşleşenleri at, en yüksek puanlıları tut
+        merged = {m["i"]: m for m in archive.load_matches(topic.slug, "sem") if m["d"] == key and m["i"] not in regex_ids}
+        merged.update({m["i"]: m for m in found})
+        keep = sorted(merged.values(), key=lambda m: -(m.get("sc") or 0))[: cfg["max_per_day"]]
+        archive.replace_matches(topic.slug, {key}, keep, kind="sem")
+        log(f"  {topic.slug}: {len(found)} yeni anlamsal aday (eşik {cfg['z']}σ) · bugün toplam {len(keep)}")
 
 
 async def run_daily(day: date | None = None, *, limit: int = 0, semantic_enabled: bool | None = None, log=print) -> dict:
@@ -173,7 +187,7 @@ async def run_daily(day: date | None = None, *, limit: int = 0, semantic_enabled
     sem_cfg = cfg["semantic"]
     if (semantic_enabled if semantic_enabled is not None else sem_cfg["enabled"]) and topics:
         try:
-            await asyncio.wait_for(semantic_pass(topics, day, sem_cfg, log), sem_cfg.get("time_budget_sec", 1200))
+            await asyncio.wait_for(semantic_pass(topics, day, fresh, sem_cfg, log), sem_cfg.get("time_budget_sec", 1200))
         except asyncio.TimeoutError:
             log("  ! Anlamsal tarama süre sınırını aştı; bu çalıştırmada atlandı (kalıp eşleşmeleri etkilenmez).")
         except Exception as exc:  # noqa: BLE001 — anlamsal katman isteğe bağlıdır; taramayı düşürmemeli

@@ -114,9 +114,22 @@ def download_llama_cpp(log=print) -> Path:
     if token:
         headers["Authorization"] = f"Bearer {token}"
     with httpx.Client(follow_redirects=True, timeout=120, headers=headers) as client:
-        releases = client.get("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8").json()
+        api = "https://api.github.com/repos/ggml-org/llama.cpp/releases"
+        releases = []
+        # llama.cpp dakikada bir ön sürüm yayımlar; proje, sınanmış sürümü "latest" sürümündeki
+        # nightly-tag.txt ile işaret eder. Önce o denenir, olmazsa en yeni ön sürümlere bakılır.
+        try:
+            pointer = client.get("https://github.com/ggml-org/llama.cpp/releases/latest/download/nightly-tag.txt")
+            if pointer.status_code == 200 and re.fullmatch(r"[\w.\-]{2,40}", pointer.text.strip()):
+                stable = client.get(f"{api}/tags/{pointer.text.strip()}")
+                if stable.status_code == 200:
+                    releases.append(stable.json())
+        except httpx.HTTPError:
+            pass
+        latest = client.get(f"{api}?per_page=8").json()
+        releases += latest if isinstance(latest, list) else []
         chosen, tag = [], ""
-        for rel in releases if isinstance(releases, list) else []:
+        for rel in releases:
             assets = rel.get("assets", [])
             picks = [next((a for a in assets if re.match(p, a["name"])), None) for p in patterns]
             if picks[0]:
@@ -211,6 +224,8 @@ class LlamaServer:
         ngl = str(s.get("gpu_layers", "auto")).lower()
         if ngl not in ("", "auto") or "'auto'" not in help_text:
             args += ["-ngl", "999" if ngl in ("", "auto", "all") else ngl]
+        if gpu_memory() is None:            # yalnız CPU (ör. GitHub Actions): tüm çekirdekleri kullan
+            args += ["-t", str(os.cpu_count() or 4)]
         if self.role == "embed":
             args += ["--embedding", "-c", "4096", "-np", "4"]
         else:
@@ -381,6 +396,13 @@ class Runtime:
                 self._watcher.start()
             return srv.base_url + "/v1"
 
+    def touch(self, role: str) -> None:
+        """Model kullanımda: boşta-kapat sayacını sıfırlar. Uzun işlerde her istekten sonra çağrılır;
+        yoksa dakikalarca süren bir vektörleme işi sırasında model 'boşta' sanılıp kapatılır."""
+        srv = self._servers.get(role)
+        if srv:
+            srv.last_used = time.time()
+
     def stop(self, role: str | None = None) -> None:
         with self._lock:
             for r in [role] if role else list(self._servers):
@@ -388,6 +410,15 @@ class Runtime:
                 if srv:
                     srv.stop()
             self._save_pids()
+
+    @staticmethod
+    def log_tail(role: str, n: int = 30) -> str:
+        """Rolün llama-server günlüğünün son satırları (süreç kapanmış olsa da okunur)."""
+        try:
+            lines = (LOCAL_DIR / f"llama-{role}.log").read_text(encoding="utf-8", errors="replace").splitlines()
+            return "\n".join(lines[-n:])
+        except OSError:
+            return ""
 
     def status(self) -> dict:
         settings = load_settings()

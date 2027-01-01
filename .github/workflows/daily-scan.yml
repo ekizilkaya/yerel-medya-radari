@@ -59,8 +59,8 @@ jobs:
         uses: actions/cache@v6
         with:
           path: runtime
-          key: radar-runtime-${{ runner.os }}-${{ hashFiles('data/config.json') }}
-          restore-keys: radar-runtime-${{ runner.os }}-
+          key: radar-runtime-v2-${{ runner.os }}-${{ hashFiles('data/config.json') }}
+          restore-keys: radar-runtime-v2-${{ runner.os }}-
 
       - name: Tara, eşleştir, pano verisini üret
         env:

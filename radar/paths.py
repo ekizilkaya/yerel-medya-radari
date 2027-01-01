@@ -65,13 +65,16 @@ DEFAULT_CONFIG = {
         "seen_window_days": 21,     # "yeni haber" tespiti için geriye bakılan gün
         "max_age_days": 3,          # yayın tarihi bundan eskiyse "yeni" sayılmaz
     },
-    # Bulutta (GitHub Actions, yalnız CPU) anlamsal aday taraması için küçük gömme modeli
+    # Bulutta (GitHub Actions, yalnız CPU) anlamsal aday taraması için küçük gömme modeli.
+    # İlk bulut denemesinde 0,6B'lik model saniyede ~8 başlık işleyebildi; bu yüzden 300M'lik,
+    # çok dilli EmbeddingGemma (llama.cpp ekibinin resmî GGUF deposu) kullanılıyor.
     "semantic": {
         "enabled": True,
-        "model_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf",
+        "model_url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/main/embeddinggemma-300M-Q8_0.gguf",
+        "prefix": "task: sentence similarity | query: ",    # EmbeddingGemma'nın anlamsal benzerlik görev öneki
         "z": 3.5,                   # hem tanıma hem bilinen konu haberlerine benzerlik arka plandan kaç σ ayrışmalı
         "max_per_day": 15,          # konu başına günlük en fazla anlamsal aday
-        "max_titles": 20000,        # bir çalıştırmada vektörlenecek en fazla başlık (süreyi sınırlar)
+        "max_titles": 8000,         # bir çalıştırmada vektörlenecek en fazla (yeni) başlık
         "time_budget_sec": 1200,    # bu süre aşılırsa anlamsal adım o çalıştırmada atlanır
     },
     "site": {

@@ -1,0 +1,4 @@
+# Veri dosyalarını hem Windows (yerel) hem Linux (GitHub Actions) yazar; satır sonları tek tip kalsın
+* text=auto eol=lf
+*.bat text eol=crlf
+*.gz binary

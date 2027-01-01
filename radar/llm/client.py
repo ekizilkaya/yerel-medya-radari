@@ -66,6 +66,7 @@ async def chat_json(system: str, user: str, schema: dict, *, max_tokens: int = 2
                     if r.status_code == 400 and "response_format" in payload and attempt == 0:
                         payload["response_format"] = {"type": "json_object"}      # şema desteklemeyen sunucu
                     continue
+                runtime.touch("chat")
                 msg = r.json()["choices"][0]["message"]
                 content = msg.get("content") or msg.get("reasoning_content") or ""
                 data = parse_json(content)
@@ -91,14 +92,18 @@ async def embed(texts: list[str], *, batch: int = 48, timeout: float = 600, on_p
             for attempt in range(3):
                 try:
                     r = await client.post(base + "/embeddings", json={"model": "local", "input": chunk})
-                    r.raise_for_status()
+                    if r.status_code >= 400:
+                        raise ValueError(f"HTTP {r.status_code}: {r.text[:300]}")
                     data = sorted(r.json()["data"], key=lambda d: d["index"])
                     out.extend(d["embedding"] for d in data)
+                    runtime.touch("embed")
                     break
                 except (httpx.HTTPError, KeyError, ValueError) as exc:
                     if attempt == 2:
-                        raise LLMError(f"Gömme isteği başarısız: {exc}") from exc
+                        raise LLMError(f"Gömme isteği başarısız ({i}/{len(texts)} metinden sonra): {type(exc).__name__}: {exc}\n"
+                                       f"--- llama-server günlüğü (son satırlar) ---\n{runtime.log_tail('embed')}") from exc
                     await asyncio.sleep(2)
+                    base = await asyncio.to_thread(runtime.ensure, "embed")     # süreç kapandıysa yeniden başlatır
             if on_progress:
                 on_progress(min(i + batch, len(texts)), len(texts))
     m = np.asarray(out, dtype=np.float32)
